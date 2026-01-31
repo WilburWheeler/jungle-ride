@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jungle Circuit</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #0b1a0b; font-family: 'Segoe UI', sans-serif; }
+    
+    #hud-container {
+      position: absolute; top: 20px; left: 20px;
+      display: none; gap: 10px; z-index: 100;
+    }
+    .stat-box {
+      background: rgba(10, 20, 10, 0.9);
+      border-top: 4px solid #ffaa00; /* Jungle Orange */
+      padding: 15px; border-radius: 6px;
+      text-align: center; color: white; min-width: 90px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+    .stat-value { font-size: 28px; font-weight: 800; display: block; }
+    .stat-label { font-size: 11px; color: #88ff88; text-transform: uppercase; }
+
+    #setup-screen {
+      position: absolute; inset: 0; background: linear-gradient(180deg, #0b1a0b, #000);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 1000; color: white;
+    }
+    #enter-btn { 
+      padding: 20px 60px; background: #ffaa00; border: none; color: #000; 
+      cursor: pointer; border-radius: 5px; font-weight: 900; font-size: 24px;
+      text-transform: uppercase;
+    }
+    #enter-btn:hover { background: #ffcc00; }
+    
+    #connect-btn { 
+      position: absolute; bottom: 30px; right: 30px; z-index: 1000; 
+      padding: 15px 30px; border-radius: 50px; cursor: pointer; 
+      background: #222; color: white; border: 2px solid #555; font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="setup-screen">
+    <h1 style="font-size: 60px; margin-bottom: 20px; color: #88ff88; text-shadow: 0 0 20px #00ff00;">JUNGLE LOOP</h1>
+    <button id="enter-btn">RIDE NOW</button>
+  </div>
+
+  <div id="hud-container">
+    <div class="stat-box"><span class="stat-value" id="val-power">0</span><span class="stat-label">Watts</span></div>
+    <div class="stat-box"><span class="stat-value" id="val-cadence">0</span><span class="stat-label">RPM</span></div>
+    <div class="stat-box"><span class="stat-value" id="val-speed">0.0</span><span class="stat-label">KM/H</span></div>
+    <div class="stat-box"><span class="stat-value" id="val-dist">0.00</span><span class="stat-label">KM</span></div>
+    <div class="stat-box"><span class="stat-value" id="val-time">00:00</span><span class="stat-label">Time</span></div>
+  </div>
+
+  <button id="connect-btn">CONNECT KICKR</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="bluetooth.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
